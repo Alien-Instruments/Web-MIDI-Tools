@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+                    <meta charset="utf-8" />
+                    <meta name="viewport" content="width=device-width,initial-scale=1" />
+                    <title>Gamepad → MIDI (Web Prototype)</title>
+                    <link rel="stylesheet" href="../style/style.css" />
+</head>
+
+<body>
+                    <button id="open-cc" data-title="Set page style and colours">
+                                        Show Page Settings
+                    </button>
+
+                    <div id="cc-modal" class="modal" role="dialog" aria-modal="true" aria-label="Color controls" hidden>
+                                        <div class="modal__backdrop" data-close></div>
+                                        <div class="modal__panel">
+                                                            <div class="panel" id="color-controls" hidden>
+                                                            </div>
+                                        </div>
+                    </div>
+                    <h1>Gamepad → MIDI (Web Prototype)</h1>
+
+                    <fieldset class="panel">
+                                        <legend>Setup</legend>
+                                        <div class="row">
+                                                            <label
+                                                                                data-title="Choose the MIDI output device this page sends messages to.">
+                                                                                MIDI Output
+                                                                                <select id="midiOut"></select>
+                                                            </label>
+
+                                                            <label
+                                                                                data-title="Set the MIDI channel used for notes, CC, and program changes.">
+                                                                                MIDI Channel (1–16)
+                                                                                <select id="midiCh">
+                                                                                                    <option value="1"
+                                                                                                                        selected>
+                                                                                                                        1
+                                                                                                    </option>
+                                                                                                    <option value="2">2
+                                                                                                    </option>
+                                                                                                    <option value="3">3
+                                                                                                    </option>
+                                                                                                    <option value="4">4
+                                                                                                    </option>
+                                                                                                    <option value="5">5
+                                                                                                    </option>
+                                                                                                    <option value="6">6
+                                                                                                    </option>
+                                                                                                    <option value="7">7
+                                                                                                    </option>
+                                                                                                    <option value="8">8
+                                                                                                    </option>
+                                                                                                    <option value="9">9
+                                                                                                    </option>
+                                                                                                    <option value="10">10
+                                                                                                    </option>
+                                                                                                    <option value="11">11
+                                                                                                    </option>
+                                                                                                    <option value="12">12
+                                                                                                    </option>
+                                                                                                    <option value="13">13
+                                                                                                    </option>
+                                                                                                    <option value="14">14
+                                                                                                    </option>
+                                                                                                    <option value="15">15
+                                                                                                    </option>
+                                                                                                    <option value="16">16
+                                                                                                    </option>
+                                                                                </select>
+                                                            </label>
+
+                                                            <label
+                                                                                data-title="Ignore small axis movement near center to reduce stick jitter.">
+                                                                                Deadzone (axes)
+                                                                                <select id="deadzone">
+                                                                                                    <option
+                                                                                                                        value="0.00">
+                                                                                                                        0.00
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.01">
+                                                                                                                        0.01
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.02">
+                                                                                                                        0.02
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.03">
+                                                                                                                        0.03
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.04">
+                                                                                                                        0.04
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.05">
+                                                                                                                        0.05
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.06">
+                                                                                                                        0.06
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.07">
+                                                                                                                        0.07
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.08">
+                                                                                                                        0.08
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.09">
+                                                                                                                        0.09
+                                                                                                    </option>
+                                                                                                    <option value="0.10"
+                                                                                                                        selected>
+                                                                                                                        0.10
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.11">
+                                                                                                                        0.11
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.12">
+                                                                                                                        0.12
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.13">
+                                                                                                                        0.13
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.14">
+                                                                                                                        0.14
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.15">
+                                                                                                                        0.15
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.16">
+                                                                                                                        0.16
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.17">
+                                                                                                                        0.17
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.18">
+                                                                                                                        0.18
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.19">
+                                                                                                                        0.19
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.20">
+                                                                                                                        0.20
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.21">
+                                                                                                                        0.21
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.22">
+                                                                                                                        0.22
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.23">
+                                                                                                                        0.23
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.24">
+                                                                                                                        0.24
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.25">
+                                                                                                                        0.25
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.26">
+                                                                                                                        0.26
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.27">
+                                                                                                                        0.27
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.28">
+                                                                                                                        0.28
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.29">
+                                                                                                                        0.29
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.30">
+                                                                                                                        0.30
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.31">
+                                                                                                                        0.31
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.32">
+                                                                                                                        0.32
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.33">
+                                                                                                                        0.33
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.34">
+                                                                                                                        0.34
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.35">
+                                                                                                                        0.35
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.36">
+                                                                                                                        0.36
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.37">
+                                                                                                                        0.37
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.38">
+                                                                                                                        0.38
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.39">
+                                                                                                                        0.39
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.40">
+                                                                                                                        0.40
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.41">
+                                                                                                                        0.41
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.42">
+                                                                                                                        0.42
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.43">
+                                                                                                                        0.43
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.44">
+                                                                                                                        0.44
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.45">
+                                                                                                                        0.45
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.46">
+                                                                                                                        0.46
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.47">
+                                                                                                                        0.47
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.48">
+                                                                                                                        0.48
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.49">
+                                                                                                                        0.49
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.50">
+                                                                                                                        0.50
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.51">
+                                                                                                                        0.51
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.52">
+                                                                                                                        0.52
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.53">
+                                                                                                                        0.53
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.54">
+                                                                                                                        0.54
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.55">
+                                                                                                                        0.55
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.56">
+                                                                                                                        0.56
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.57">
+                                                                                                                        0.57
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.58">
+                                                                                                                        0.58
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.59">
+                                                                                                                        0.59
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.60">
+                                                                                                                        0.60
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.61">
+                                                                                                                        0.61
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.62">
+                                                                                                                        0.62
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.63">
+                                                                                                                        0.63
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.64">
+                                                                                                                        0.64
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.65">
+                                                                                                                        0.65
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.66">
+                                                                                                                        0.66
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.67">
+                                                                                                                        0.67
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.68">
+                                                                                                                        0.68
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.69">
+                                                                                                                        0.69
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.70">
+                                                                                                                        0.70
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.71">
+                                                                                                                        0.71
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.72">
+                                                                                                                        0.72
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.73">
+                                                                                                                        0.73
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.74">
+                                                                                                                        0.74
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.75">
+                                                                                                                        0.75
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.76">
+                                                                                                                        0.76
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.77">
+                                                                                                                        0.77
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.78">
+                                                                                                                        0.78
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.79">
+                                                                                                                        0.79
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.80">
+                                                                                                                        0.80
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.81">
+                                                                                                                        0.81
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.82">
+                                                                                                                        0.82
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.83">
+                                                                                                                        0.83
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.84">
+                                                                                                                        0.84
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.85">
+                                                                                                                        0.85
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.86">
+                                                                                                                        0.86
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.87">
+                                                                                                                        0.87
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.88">
+                                                                                                                        0.88
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.89">
+                                                                                                                        0.89
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.90">
+                                                                                                                        0.90
+                                                                                                    </option>
+                                                                                </select>
+                                                            </label>
+
+                                                            <label
+                                                                                data-title="Smooth axis motion to reduce sudden CC jumps.">
+                                                                                Smoothing (0–1)
+                                                                                <select id="smooth">
+                                                                                                    <option
+                                                                                                                        value="0.00">
+                                                                                                                        0.00
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.01">
+                                                                                                                        0.01
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.02">
+                                                                                                                        0.02
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.03">
+                                                                                                                        0.03
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.04">
+                                                                                                                        0.04
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.05">
+                                                                                                                        0.05
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.06">
+                                                                                                                        0.06
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.07">
+                                                                                                                        0.07
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.08">
+                                                                                                                        0.08
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.09">
+                                                                                                                        0.09
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.10">
+                                                                                                                        0.10
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.11">
+                                                                                                                        0.11
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.12">
+                                                                                                                        0.12
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.13">
+                                                                                                                        0.13
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.14">
+                                                                                                                        0.14
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.15">
+                                                                                                                        0.15
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.16">
+                                                                                                                        0.16
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.17">
+                                                                                                                        0.17
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.18">
+                                                                                                                        0.18
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.19">
+                                                                                                                        0.19
+                                                                                                    </option>
+                                                                                                    <option value="0.20"
+                                                                                                                        selected>
+                                                                                                                        0.20
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.21">
+                                                                                                                        0.21
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.22">
+                                                                                                                        0.22
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.23">
+                                                                                                                        0.23
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.24">
+                                                                                                                        0.24
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.25">
+                                                                                                                        0.25
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.26">
+                                                                                                                        0.26
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.27">
+                                                                                                                        0.27
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.28">
+                                                                                                                        0.28
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.29">
+                                                                                                                        0.29
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.30">
+                                                                                                                        0.30
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.31">
+                                                                                                                        0.31
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.32">
+                                                                                                                        0.32
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.33">
+                                                                                                                        0.33
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.34">
+                                                                                                                        0.34
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.35">
+                                                                                                                        0.35
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.36">
+                                                                                                                        0.36
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.37">
+                                                                                                                        0.37
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.38">
+                                                                                                                        0.38
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.39">
+                                                                                                                        0.39
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.40">
+                                                                                                                        0.40
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.41">
+                                                                                                                        0.41
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.42">
+                                                                                                                        0.42
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.43">
+                                                                                                                        0.43
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.44">
+                                                                                                                        0.44
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.45">
+                                                                                                                        0.45
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.46">
+                                                                                                                        0.46
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.47">
+                                                                                                                        0.47
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.48">
+                                                                                                                        0.48
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.49">
+                                                                                                                        0.49
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.50">
+                                                                                                                        0.50
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.51">
+                                                                                                                        0.51
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.52">
+                                                                                                                        0.52
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.53">
+                                                                                                                        0.53
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.54">
+                                                                                                                        0.54
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.55">
+                                                                                                                        0.55
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.56">
+                                                                                                                        0.56
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.57">
+                                                                                                                        0.57
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.58">
+                                                                                                                        0.58
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.59">
+                                                                                                                        0.59
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.60">
+                                                                                                                        0.60
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.61">
+                                                                                                                        0.61
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.62">
+                                                                                                                        0.62
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.63">
+                                                                                                                        0.63
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.64">
+                                                                                                                        0.64
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.65">
+                                                                                                                        0.65
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.66">
+                                                                                                                        0.66
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.67">
+                                                                                                                        0.67
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.68">
+                                                                                                                        0.68
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.69">
+                                                                                                                        0.69
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.70">
+                                                                                                                        0.70
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.71">
+                                                                                                                        0.71
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.72">
+                                                                                                                        0.72
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.73">
+                                                                                                                        0.73
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.74">
+                                                                                                                        0.74
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.75">
+                                                                                                                        0.75
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.76">
+                                                                                                                        0.76
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.77">
+                                                                                                                        0.77
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.78">
+                                                                                                                        0.78
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.79">
+                                                                                                                        0.79
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.80">
+                                                                                                                        0.80
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.81">
+                                                                                                                        0.81
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.82">
+                                                                                                                        0.82
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.83">
+                                                                                                                        0.83
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.84">
+                                                                                                                        0.84
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.85">
+                                                                                                                        0.85
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.86">
+                                                                                                                        0.86
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.87">
+                                                                                                                        0.87
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.88">
+                                                                                                                        0.88
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.89">
+                                                                                                                        0.89
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.90">
+                                                                                                                        0.90
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.91">
+                                                                                                                        0.91
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.92">
+                                                                                                                        0.92
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.93">
+                                                                                                                        0.93
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.94">
+                                                                                                                        0.94
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.95">
+                                                                                                                        0.95
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.96">
+                                                                                                                        0.96
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.97">
+                                                                                                                        0.97
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.98">
+                                                                                                                        0.98
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="0.99">
+                                                                                                                        0.99
+                                                                                                    </option>
+                                                                                </select>
+                                                            </label>
+
+
+
+
+                                        </div>
+
+                                        <div class="status" aria-live="polite">
+
+                                                            <button id="toggleInputSpeak"
+                                                                                data-title="Toggle announcements for raw gamepad button presses to help identify controls."
+                                                                                type="button" aria-pressed="false">Hear
+                                                                                Button
+                                                                                Presses: Off</button>
+
+                                                            <div>Controller: <span id="padStatus" class="pill">not
+                                                                                                    connected</span>
+                                                            </div>
+                                                            <div>MIDI: <span id="midiStatus" class="pill">not
+                                                                                                    enabled</span></div>
+                                        </div>
+                    </fieldset>
+
+                    <fieldset class="panel">
+                                        <legend>Mappings</legend>
+                                        <div class="row">
+                                                            <button id="openAddMappingModal"
+                                                                                data-title="Create a new mapping by choosing a mapping type."
+                                                                                type="button">Add
+                                                                                Control</button>
+                                                            <button id="openPresetManager"
+                                                                                data-title="Open the preset manager to save or load mapping presets."
+                                                                                type="button">Presets</button>
+                                                            <button id="clearMaps"
+                                                                                data-title="Remove all current mappings from the list."
+                                                                                type="button">Clear All</button>
+                                        </div>
+
+                                        <table aria-label="Mappings table">
+                                                            <thead>
+                                                                                <tr>
+                                                                                                    <th
+                                                                                                                        style="width: 18%;">
+                                                                                                                        Source
+                                                                                                    </th>
+                                                                                                    <th
+                                                                                                                        style="width: 28%;">
+                                                                                                                        Type
+                                                                                                    </th>
+                                                                                                    <th
+                                                                                                                        style="width: 38%;">
+                                                                                                                        Details
+                                                                                                    </th>
+                                                                                                    <th
+                                                                                                                        style="width: 16%;">
+                                                                                                                        Actions
+                                                                                                    </th>
+                                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="mapRows"></tbody>
+                                        </table>
+                    </fieldset>
+
+                    <div id="mappingModal" class="modal" role="dialog" aria-modal="true"
+                                        aria-labelledby="mappingModalTitle" hidden>
+                                        <div class="modal__backdrop" data-close></div>
+                                        <div class="modal__panel mapping-modal__panel">
+                                                            <div class="panel mapping-editor-panel">
+                                                                                <button id="closeMappingEditor"
+                                                                                                    data-title="Close the mapping editor modal."
+                                                                                                    type="button"
+                                                                                                    class="modal__close">
+                                                                                                    Close
+                                                                                </button>
+                                                                                <h2 id="mappingModalTitle">Edit Mapping
+                                                                                </h2>
+                                                                                <p id="mappingModalSubtitle"
+                                                                                                    class="small"></p>
+                                                                                <div id="mappingEditor"></div>
+                                                                                <div class="mapping-editor-footer">
+                                                                                                    <button id="mappingEditorDone"
+                                                                                                                        data-title="Close the mapping editor and return to the mapping list."
+                                                                                                                        type="button">
+                                                                                                                        Done
+                                                                                                    </button>
+                                                                                </div>
+                                                            </div>
+                                        </div>
+                    </div>
+
+                    <div id="addMappingModal" class="modal" role="dialog" aria-modal="true"
+                                        aria-labelledby="addMappingTitle" hidden>
+                                        <div class="modal__backdrop" data-close></div>
+                                        <div class="modal__panel mapping-modal__panel">
+                                                            <div class="panel mapping-editor-panel">
+                                                                                <button id="closeAddMappingModal"
+                                                                                                    data-title="Close the add-mapping dialog."
+                                                                                                    type="button"
+                                                                                                    class="modal__close">
+                                                                                                    Close
+                                                                                </button>
+                                                                                <h2 id="addMappingTitle">Add Mapping
+                                                                                </h2>
+                                                                                <p class="small">
+                                                                                                    Choose a mapping
+                                                                                                    type, then continue
+                                                                                                    to
+                                                                                                    configure it.
+                                                                                </p>
+                                                                                <div class="row">
+                                                                                                    <label
+                                                                                                                        data-title="Choose which kind of mapping to create.">
+                                                                                                                        Type
+                                                                                                                        <select
+                                                                                                                                            id="newMappingKind"></select>
+                                                                                                    </label>
+                                                                                </div>
+                                                                                <div class="mapping-editor-footer">
+                                                                                                    <button id="createMappingFromType"
+                                                                                                                        data-title="Create the selected mapping type and open the editor."
+                                                                                                                        type="button">
+                                                                                                                        Continue
+                                                                                                    </button>
+                                                                                                    <button id="cancelAddMapping"
+                                                                                                                        data-title="Cancel adding a new mapping."
+                                                                                                                        type="button">
+                                                                                                                        Cancel
+                                                                                                    </button>
+                                                                                </div>
+                                                            </div>
+                                        </div>
+                    </div>
+
+                    <div id="presetManagerModal" class="modal" role="dialog" aria-modal="true"
+                                        aria-labelledby="presetManagerTitle" hidden>
+                                        <div class="modal__backdrop" data-close></div>
+                                        <div class="modal__panel mapping-modal__panel">
+                                                            <div class="panel mapping-editor-panel">
+                                                                                <button id="closePresetManager"
+                                                                                                    data-title="Close the preset manager dialog."
+                                                                                                    type="button"
+                                                                                                    class="modal__close">
+                                                                                                    Close
+                                                                                </button>
+                                                                                <h2 id="presetManagerTitle">Mapping
+                                                                                                    Presets</h2>
+                                                                                <p class="small">
+                                                                                                    Save, load, or
+                                                                                                    delete
+                                                                                                    mapping presets in
+                                                                                                    local
+                                                                                                    storage.
+                                                                                </p>
+                                                                                <div class="row">
+                                                                                                    <label
+                                                                                                                        data-title="Choose a saved preset to load it immediately.">
+                                                                                                                        Preset
+                                                                                                                        <select
+                                                                                                                                            id="mappingPresetSelect"></select>
+                                                                                                    </label>
+                                                                                                    <label hidden
+                                                                                                                        data-title="Enter a name for the preset you want to save.">
+                                                                                                                        Name
+                                                                                                                        <input id="mappingPresetName"
+                                                                                                                                            type="text"
+                                                                                                                                            placeholder="Preset name" />
+                                                                                                    </label>
+                                                                                                    <button id="saveMappingPreset"
+                                                                                                                        data-title="Reveal the preset name field, then save the current mappings."
+                                                                                                                        type="button">
+                                                                                                                        Save
+                                                                                                    </button>
+                                                                                                    <button id="deleteMappingPreset"
+                                                                                                                        data-title="Delete the currently selected preset from local storage."
+                                                                                                                        type="button">
+                                                                                                                        Delete
+                                                                                                    </button>
+                                                                                </div>
+                                                                                <p id="mappingPresetStatus"
+                                                                                                    class="small"
+                                                                                                    aria-live="polite">
+                                                                                </p>
+                                                                                <div class="mapping-editor-footer">
+                                                                                                    <button id="presetManagerDone"
+                                                                                                                        data-title="Close the preset manager and return to the mappings view."
+                                                                                                                        type="button">
+                                                                                                                        Done
+                                                                                                    </button>
+                                                                                </div>
+                                                            </div>
+                                        </div>
+                    </div>
+
+                    <fieldset class="panel">
+                                        <legend>Event Log</legend>
+                                        <div id="log" class="mono" role="log" aria-live="polite"
+                                                            aria-relevant="additions"></div>
+                    </fieldset>
+
+                    <div id="mappingAnnouncer" class="sr-only" role="status" aria-live="polite" aria-atomic="true">
+                    </div>
+
+                    <script src="src/script.js" type="module"></script>
+                    <script src="../A11Y/a11y.js"></script>
+                    <script type="module">
+                                        import { A11yModal } from '../A11Y/a11y-modal.esm.js';
+                                        window.__modal = new A11yModal(); 
+                    </script>
+</body>
+
+</html>

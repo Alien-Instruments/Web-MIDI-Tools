@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+                    <meta charset="utf-8" />
+                    <meta name="viewport" content="width=device-width,initial-scale=1" />
+                    <title>MIDI Message To Screen Reader Announcer</title>
+                    <link rel="stylesheet" href="../style/style.css" />
+</head>
+
+<body>
+                    <button id="open-cc" data-title="Set page style and colours">
+                                        Show Page Settings
+                    </button>
+
+                    <div id="cc-modal" class="modal" role="dialog" aria-modal="true" aria-label="Color controls" hidden>
+                                        <div class="modal__backdrop" data-close></div>
+                                        <div class="modal__panel">
+                                                            <div class="panel" id="color-controls" hidden>
+                                                            </div>
+                                        </div>
+                    </div>
+                    <h1>MIDI Message To Screen Reader Announcer</h1>
+                    <div class="muted">
+                                        <p>Reads incoming MIDI messages aloud using an ARIA live region. Use filters +
+                                                            verbosity to control what is spoken.</p>
+                    </div>
+
+                    <div class="grid">
+                                        <fieldset class="panel">
+                                                            <legend>Settings</legend>
+                                                            <button id="btnEnable"
+                                                                                data-title="Request MIDI access and start listening for incoming MIDI messages.">Enable
+                                                                                MIDI</button>
+                                                            <label
+                                                                                data-title="Choose which connected MIDI input device this page listens to.">
+                                                                                Input:
+                                                                                <select id="inputSelect" disabled
+                                                                                                    data-title="Select the MIDI input port to monitor."></select>
+                                                            </label>
+                                                            <label
+                                                                                data-title="Controls how urgently screen readers announce messages: polite queues, assertive interrupts.">
+                                                                                Live mode:
+                                                                                <select id="liveMode">
+                                                                                                    <option value="polite"
+                                                                                                                        selected>
+                                                                                                                        polite
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="assertive">
+                                                                                                                        assertive
+                                                                                                    </option>
+                                                                                </select>
+                                                            </label>
+                                                            <label
+                                                                                data-title="Limits how often messages are spoken to avoid overwhelming speech output.">
+                                                                                Announce every (ms):
+                                                                                <select id="interval">
+                                                                                                    <option>80</option>
+                                                                                                    <option>150</option>
+                                                                                                    <option selected>250
+                                                                                                    </option>
+                                                                                                    <option>400</option>
+                                                                                                    <option>800</option>
+                                                                                </select>
+                                                            </label>
+                                        </fieldset>
+
+                                        <fieldset class="panel">
+                                                            <legend>Message type toggles</legend>
+
+                                                            <label
+                                                                                data-title="Speak MIDI Note On messages (key pressed)."><input
+                                                                                                    class="check"
+                                                                                                    type="checkbox"
+                                                                                                    id="tNoteOn"
+                                                                                                    checked>Note
+                                                                                On</label>
+                                                            <label
+                                                                                data-title="Speak MIDI Note Off messages (key released)."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="tNoteOff"
+                                                                                                    checked>Note
+                                                                                Off</label>
+                                                            <label
+                                                                                data-title="Speak Control Change (CC) messages from knobs, sliders, pedals, etc."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="tCC"
+                                                                                                    checked>CC</label>
+                                                            <label
+                                                                                data-title="Speak Program Change messages (preset/patch changes)."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="tPC"
+                                                                                                    checked>Program
+                                                                                Change</label>
+
+                                                            <label
+                                                                                data-title="Speak Polyphonic Aftertouch (pressure per note)."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="tPolyAT"
+                                                                                                    checked>Poly
+                                                                                Aftertouch</label>
+                                                            <label
+                                                                                data-title="Speak Channel Pressure (aftertouch for the whole channel)."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="tChAT"
+                                                                                                    checked>Channel
+                                                                                Pressure</label>
+                                                            <label
+                                                                                data-title="Speak Pitch Bend messages (pitch wheel or MPE pitch)."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="tPitch"
+                                                                                                    checked>Pitch
+                                                                                Bend</label>
+
+                                                            <label
+                                                                                data-title="Speak MIDI transport messages: Start, Stop, and Continue."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="tTransport"
+                                                                                                    checked>Start/Stop/Continue</label>
+                                                            <label
+                                                                                data-title="Speak MIDI Clock tick messages (often very frequent)."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="tClock"
+                                                                                                    checked>Clock
+                                                                                (0xF8)</label>
+                                                            <label
+                                                                                data-title="Speak Active Sensing messages (often sent repeatedly by some devices)."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="tActive"
+                                                                                                    checked>Active
+                                                                                Sensing
+                                                                                (0xFE)</label>
+
+                                                            <label
+                                                                                data-title="Speak System Exclusive messages (device-specific data)."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="tSysEx"
+                                                                                                    checked>SysEx</label>
+                                                            <label
+                                                                                data-title="Speak other system messages not listed above."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="tOtherSystem"
+                                                                                                    checked>Other
+                                                                                System</label>
+                                                            <label
+                                                                                data-title="Speak messages that aren’t recognised by the parser."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="tUnknown"
+                                                                                                    checked>Unknown</label>
+
+                                        </fieldset>
+
+                                        <fieldset class="panel">
+                                                            <legend>Verbosity</legend>
+
+                                                            <label
+                                                                                data-title="Changes how detailed each spoken message is.">
+                                                                                Level:
+                                                                                <select id="verbosity">
+                                                                                                    <option
+                                                                                                                        value="short">
+                                                                                                                        Short
+                                                                                                    </option>
+                                                                                                    <option value="normal"
+                                                                                                                        selected>
+                                                                                                                        Normal
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="verbose">
+                                                                                                                        Verbose
+                                                                                                    </option>
+                                                                                </select>
+                                                            </label>
+                                                            <label
+                                                                                data-title="Choose whether the MIDI channel number is spoken for channel messages.">
+                                                                                Include channel:
+                                                                                <select id="speakChannel">
+                                                                                                    <option value="off">
+                                                                                                                        Off
+                                                                                                    </option>
+                                                                                                    <option value="on"
+                                                                                                                        selected>
+                                                                                                                        On
+                                                                                                    </option>
+                                                                                </select>
+                                                            </label>
+
+
+
+                                                            <label
+                                                                                data-title="Choose whether CC messages say 'CC', 'Control Change', or both.">
+                                                                                CC naming:
+                                                                                <select id="ccNaming">
+                                                                                                    <option value="cc"
+                                                                                                                        selected>
+                                                                                                                        Say
+                                                                                                                        “CC”
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="control">
+                                                                                                                        Say
+                                                                                                                        “Control
+                                                                                                                        Change”
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="both">
+                                                                                                                        Say
+                                                                                                                        both
+                                                                                                    </option>
+                                                                                </select>
+                                                            </label>
+                                                            <label
+                                                                                data-title="Optionally include a standard controller name for CC messages (e.g., Modulation, Volume).">
+                                                                                CC names:
+                                                                                <select id="ccNameMode">
+                                                                                                    <option value="off"
+                                                                                                                        selected>
+                                                                                                                        Off
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="num+name">
+                                                                                                                        Number
+                                                                                                                        +
+                                                                                                                        name
+                                                                                                    </option>
+                                                                                                    <option
+                                                                                                                        value="name-only">
+                                                                                                                        Name
+                                                                                                                        only
+                                                                                                    </option>
+                                                                                </select>
+                                                            </label>
+                                                            <label
+                                                                                data-title="Limits how many messages can wait to be spoken before older ones are dropped.">
+                                                                                Max queued:
+                                                                                <input type="number" id="maxQueue"
+                                                                                                    min="5" max="200"
+                                                                                                    step="5" value="40"
+                                                                                                    style="width: 90px;">
+                                                            </label>
+
+
+
+
+                                                            <label
+                                                                                data-title="Choose whether notes are spoken as names like C4 instead of numbers like 60."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="speakNoteName"
+                                                                                                    checked>Use
+                                                                                note name
+                                                                                (C4)</label>
+                                                            <label
+                                                                                data-title="Choose whether notes are spoken as names like C4 instead of numbers like 60."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="speakVelocity"
+                                                                                                    checked>Speak
+                                                                                velocity</label>
+
+
+
+                                                            <label
+                                                                                data-title="Optionally append raw MIDI bytes in hex after the spoken message."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="speakRawHex">Append
+                                                                                raw hex</label>
+
+
+                                        </fieldset>
+
+                                        <fieldset class="panel">
+                                                            <legend>Flood control
+                                                            </legend>
+
+                                                            <label
+                                                                                data-title="Prevents the exact same spoken message repeating too quickly (useful for clock/active sensing).">
+                                                                                Drop identical
+                                                                                repeats within (ms):
+                                                                                <input type="number" id="dropSameWithin"
+                                                                                                    min="0" max="5000"
+                                                                                                    step="50"
+                                                                                                    value="200"
+                                                                                                    style="width: 100px;">
+                                                            </label>
+
+                                                            <label
+                                                                                data-title="Limits how frequently each individual CC (per channel) can be spoken during rapid controller movement.">
+                                                                                Minimum gap per CC
+                                                                                (ms):
+                                                                                <input type="number" id="minGapPerCC"
+                                                                                                    min="0" max="2000"
+                                                                                                    step="10" value="90"
+                                                                                                    style="width: 90px;">
+                                                            </label>
+
+                                                            <label
+                                                                                data-title="Reduces speech spam from fast-moving knobs by skipping some CC updates."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="collapseCC"
+                                                                                                    checked>Collapse
+                                                                                CC floods</label>
+                                                            <label
+                                                                                data-title="Reduces speech spam from pitch bend sweeps by skipping some updates."><input
+                                                                                                    type="checkbox"
+                                                                                                    id="collapsePitch"
+                                                                                                    checked>Collapse
+                                                                                pitch bend
+                                                                                floods</label>
+
+                                        </fieldset>
+                    </div>
+
+                    <h2>Message List</h2>
+                    <div class="panel"
+                                        style="margin-bottom: 10px; display:flex; gap:.5rem; flex-wrap:wrap; align-items:center;">
+                                        <button id="btnPause" aria-pressed="false">Pause</button>
+                                        <button id="btnMute" aria-pressed="false">Mute announcements</button>
+                                        <button id="btnLearnCC" aria-pressed="false">Learn next CC</button>
+                                        <span id="statusText" class="muted" role="status" aria-live="polite"
+                                                            aria-atomic="true"></span>
+                    </div>
+
+                    <button style="margin-bottom: 10px;" id="btnClear">Clear</button>
+
+                    <ol id="log" class="log panel" role="log" aria-live="off" aria-relevant="additions"
+                                        aria-label="MIDI message log"></ol>
+
+
+                    <!-- ARIA live region (screen-reader output) -->
+                    <div id="ariaLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+                    <!-- ARIA live region (status / UI feedback) -->
+                    <div id="ariaStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+
+                    <script src="script.js"></script>
+                    <script src="../A11Y/a11y.js"></script>
+                    <script type="module">
+                                        import { A11yModal } from '../A11Y/a11y-modal.esm.js';
+                                        window.__modal = new A11yModal(); 
+                    </script>
+</body>
+
+</html>

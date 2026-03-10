@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Web MIDI Tools</title>
+                    <link rel="stylesheet" href="style/style.css" />
+</head>
+
+<body>
+
+                    <h1>Alien Instruments MIDI Tools</h1>
+                    <button id="open-cc" data-title="Set page style and colours">
+                                        Show Page Settings
+                    </button>
+
+                    <div id="cc-modal" class="modal" role="dialog" aria-modal="true" aria-label="Color controls" hidden>
+                                        <div class="modal__backdrop" data-close></div>
+                                        <div class="modal__panel">
+                                                            <div class="panel" id="color-controls" hidden>
+                                                            </div>
+                                        </div>
+                    </div><br><br>
+
+                    <div class="panel" style="width: 98%;">
+                                        <h2>MIDI Message Announcer</h2>
+
+                                        <p>
+                                                            This project is an accessible, browser-based MIDI monitor
+                                                            built with the Web MIDI API. It listens to incoming MIDI
+                                                            messages in real time and converts them into structured,
+                                                            customizable spoken announcements using ARIA live
+                                                            regions—making MIDI data understandable and navigable for
+                                                            screen reader users.</p>
+                                        <p>
+                                                            Designed with accessibility, flexibility, and performance in
+                                                            mind, the monitor supports detailed filtering, flood
+                                                            control, CC name recognition and adjustable
+                                                            verbosity. It works with any Web MIDI device.
+                                        </p>
+                                        <a role="link" aria-label="Go To MIDI Announcer, Opens In New Page"
+                                                            href="talkingMIDIMonitor/index.html">MIDI Message
+                                                            Announcer</a>
+                    </div><br><br>
+                    <div class="panel" style="width: 98%;">
+                                        <h2>Gamepad → MIDI (Web Prototype)</h2>
+                                        <p>
+                                                            This prototype turns a game controller into a flexible MIDI
+                                                            remote for synths, DAWs, and hardware. It polls the first
+                                                            connected Gamepad via the browser Gamepad API, converts
+                                                            button presses, triggers, and stick axes into MIDI messages,
+                                                            and sends them out through WebMIDI to any selected MIDI
+                                                            output device.</p>
+                                        <p>
+                                                            At the core is a simple mapping system: you create rows that
+                                                            define a controller source (a button or axis) and a MIDI
+                                                            target (Note, CC, Program Change, Bank Select + Program, or
+                                                            Transport). Each mapping can be edited in a modal, with
+                                                            sensible defaults and options like velocity, toggle vs
+                                                            momentary behavior, axis range interpretation, response
+                                                            curves, deadzone, smoothing, and value inversion.</p>
+                                        <p>
+                                                            To speed up setup, the app includes a Learn Source mode: arm
+                                                            learn on a mapping, then press a button or move an axis to
+                                                            automatically assign the correct source index. You also get
+                                                            a live log view showing exactly what the app is sending
+                                                            (useful for debugging and confirming behavior).</p>
+                                        <p>
+                                                            Mappings can be saved and recalled as named presets, making
+                                                            it easy to switch controller layouts for different synths or
+                                                            sessions. This is intentionally a prototype: it focuses on
+                                                            fast iteration, clarity, and reliable message generation—so
+                                                            you can explore controller layouts and performance workflows
+                                                            before hardening the UI and adding more advanced features.
+                                        </p>
+                                        <a role="link" aria-label="Go To Controller to MIDI, Opens In New Page"
+                                                            href="webControllerToMIDI/index.html">Controller to MIDI</a>
+                    </div>
+                    <script src="A11Y/a11y.js"></script>
+                    <script type="module">
+                                        import { A11yModal } from './A11Y/a11y-modal.esm.js';
+                                        window.__modal = new A11yModal(); 
+                    </script>
+</body>
+
+</html>
